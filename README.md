@@ -1,20 +1,37 @@
 ﻿# AD ACL Scanner
 
 ## Current version
-**Version: 6.4**
 
-**08 January, 2021**
+**Version: 8.6**
 
-**SHA256:** 59E95375E1C243FADEAB5E52F941AF1BD2926D94135EB4A712E5C3029D0AD9EC
+**30 June, 2025**
 
-*Updates*
-* Update with latest OS/Schema versions numbers 
+**SHA256:** 82B61CACCC7A6E5A929750CB8D540D364138956B2DC44654D6A8E868F6E0C93D
 
-*Fixed issues*
-* Minor fixes
+**Fixed issues**
+* Revealed hidden UI section for LDAP searched Depth
+* New Download file function
+* Always display Object Type in HTML report
+* Issue with compare Default Security Descriptor
+* Duplicate "Version" field in HTML report for Default Security Descriptor
+* Addtional Forest and Domain collection functions
+
+**New Features**
+* Downloads for Windows Server 2025 templates
+
+
+
+![](https://github.com/canix1/ADACLScanner/blob/master/src/ADACLScan7.0_Permission.png)
+
+* From the CLI you can select Target and select RiskyTemplates to scan published certificate templates with "supply in request".
+* The default output from CLI is structured and translated
+* The default csv file output option is structured and translated and cannot be used for comparing.
+* New output option for comparing that is called CSVTEMPLATE from CLI and "CSV Template" in GUI.
+* Old CLI output format is produced by using the -RAW switch
+
 
 ## Download
-**[Release](https://github.com/canix1/ADACLScanner/releases/tag/6.4)**
+**[Release](https://github.com/canix1/ADACLScanner/releases/latest)**
 
 ## Donate
 Do you appreciate my work and want to buy me a beer? You can donate via PayPal: https://www.paypal.me/canix1 or send Bitcoins to <b>bc1qte7vlwhvrju7msv9hzfytwy7jd9vlmnjfpm0366d62yx4ke89czsavk0hr</b>
@@ -32,11 +49,14 @@ Related blog posts
 ## History
 
 Features and fixes https://github.com/canix1/ADACLScanner/wiki/History
-#### 16 May,2019
 
-* Fixing problem with effective rights.
+## Features
+* Search with onelevel and set the depth of the search
+    * Example:
+```
+ADACLScan.ps1 -Base rootdse -SearchDepth 3 -LDAPFilter "(objectClass=OrganizationalUnit)"
+```
 
-## New Features
 * Run effective rights report from the command line.
 * parameter from command line to get modified date of security descriptor in report.
 ![](https://github.com/canix1/ADACLScanner/blob/master/src/effectiverights.gif)
